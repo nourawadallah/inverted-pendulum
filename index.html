@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">    
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Inverted Pendulum</title>
+        <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+
+            body {
+                background: #080810;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                min-height: 100vh;
+                font-family: monospace;
+                color: #00d4ff;
+                user-select: none;
+            }
+
+            .titlebar {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 30px 20px;
+                position: relative;
+                -webkit-app-region: drag;
+            }
+
+            .titlebar h1 {
+                font-size: 1rem;
+                letter-spacing: 3px;
+                color: #00d4ff;
+                text-transform: uppercase;
+            }
+
+            .close-btn {
+                -webkit-app-region: no-drag;
+                position: absolute;
+                right: 20px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: none;
+                border: 1px solid #ff6b6b44;
+                color: #ff6b6b;
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                cursor: pointer;
+                font-size: 0.8rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: background 0.2s;
+            }
+
+            .close-btn:hover { background: #ff6b6b22; }
+
+            canvas {
+                border-radius: 12px;
+                border: 1px solid #00d4ff22;
+                background: #0d0d1a;
+            }
+
+            .controls {
+                margin-top: 14px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                background: rgba(255,255,255,0.04);
+                backdrop-filter: blur(10px);
+                border: 1px solid #00d4ff22;
+                border-radius: 12px;
+                padding: 12px 20px;
+            }
+
+            .slider-group {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .slider-group label {
+                font-size: 0.7rem;
+                color: #00d4ff;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+
+            input[type=range] {
+                width: 120px;
+                accent-color: #00d4ff;
+            }
+
+            #forceVal {
+                font-size: 0.8rem;
+                color: #00d4ff;
+                width: 55px;
+            }
+
+            .divider {
+                width: 1px;
+                height: 28px;
+                background: #00d4ff22;
+            }
+
+            button {
+                padding: 8px 16px;
+                background: rgba(0, 212, 255, 0.08);
+                color: #00d4ff;
+                border: 1px solid #00d4ff44;
+                border-radius: 8px;
+                cursor: pointer;
+                font-family: monospace;
+                font-size: 0.82rem;
+                transition: all 0.2s;
+            }
+
+            button:hover {
+                background: rgba(0, 212, 255, 0.2);
+                color: #fff;
+            }
+
+            #resetBtn {
+                color: #ff6b6b;
+                border-color: #ff6b6b44;
+                background: rgba(255, 107, 107, 0.08);
+            }
+
+            #resetBtn:hover { background: rgba(255, 107, 107, 0.2); }
+        </style>
+    </head>
+    <body>
+        <div class="titlebar">
+            <h1>Inverted Pendulum</h1>
+            <button class="close-btn" onclick="window.close()">✕</button>
+        </div>
+
+        <canvas id="pendulumCanvas" width="900" height="480"></canvas>
+
+        <div class="controls">
+            <div class="slider-group">
+                <label>Force</label>
+                <input type="range" id="forceSlider" min="0" max="500" value="300">
+                <span id="forceVal">300 N</span>
+            </div>
+            <div class="divider"></div>
+            <button id="leftBtn">◀ Push Left</button>
+            <button id="rightBtn">Push Right ▶</button>
+            <div class="divider"></div>
+            <button id="resetBtn">↺ Reset</button>
+        </div>
+
+        <script src="renderer.js"></script>
+    </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "inverted-pendulum",
+  "version": "1.0.0",
+  "description": "A real-time desktop simulator that keeps a pole balanced upright using an LQR controller, the same control theory behind self-balancing robots and rockets.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nourawadallah/inverted-pendulum.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nourawadallah/inverted-pendulum/issues"
+  },
+  "homepage": "https://github.com/nourawadallah/inverted-pendulum#readme",
+  "devDependencies": {
+    "electron": "^42.3.3"
+  }
+}
