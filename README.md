@@ -1,16 +1,14 @@
 # Inverted Pendulum Simulator
 
-A real-time desktop simulator that keeps a pole balanced upright using an LQR controller, the same control theory behind self-balancing robots and rockets.
+A real-time desktop simulation of a pole balancing on a moving cart, controlled by an LQR algorithm — the same principle used in self-balancing robots, Segways, and rocket guidance systems.
 
 ![Inverted Pendulum Simulator](assets/inverted-pendulum.png)
 
 ---
 
-## Physics
+## How It Works
 
-The equations of motion come from Lagrangian mechanics. At every frame, an **LQR (Linear Quadratic Regulator)** computes the optimal force to apply to the cart based on the current state `[x, ẋ, θ, θ̇]`. The physics is integrated using **RK4** at 8 substeps per frame for accuracy.
-
-Built with Electron and vanilla JavaScript, no physics libraries.
+The equations of motion are derived from Lagrangian mechanics, and every frame an **LQR (Linear Quadratic Regulator)** calculates the optimal force to apply to the cart based on the current state `[x, x_dot, θ, θ_dot]`. The physics runs through **RK4** integration at 8 substeps per frame for stability. Apply too much force and the controller loses its ability to recover, which is the physics working as intended. Built with Electron and vanilla JavaScript, no external physics libraries.
 
 ---
 
