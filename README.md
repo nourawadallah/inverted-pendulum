@@ -2,7 +2,7 @@
 
 A real-time desktop simulator that keeps a pole balanced upright using an LQR controller, the same control theory behind self-balancing robots and rockets.
 
-![Inverted Pendulum Simulator](assets/preview.png)
+![Inverted Pendulum Simulator](assets/inverted-pendulum.png)
 
 ---
 
