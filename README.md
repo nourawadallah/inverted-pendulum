@@ -40,9 +40,9 @@ Pushing the cart past its recoverable limit causes the controller to fail. That'
 
 ## Controls
 
-- **◀ Push Left / Push Right ▶** — apply a disturbance force for 30 frames
+- **Push Left / Push Right** — apply a disturbance force for 30 frames
 - **Force slider** — set disturbance magnitude anywhere from 0 to 500 N
-- **↺ Reset** — return to upright equilibrium
+- **Reset** — return to upright equilibrium
 
 The live HUD in the top-left of the canvas shows the current angle (theta), cart position (x), and controller output force (F) updating in real time.
 
