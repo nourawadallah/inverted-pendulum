@@ -48,7 +48,7 @@ The live HUD in the top-left of the canvas shows the current angle (theta), cart
 
 ---
 
-## Run
+## How to Run
 
 Requires Node.js 18+.
 
@@ -58,9 +58,3 @@ cd inverted-pendulum
 npm install
 npm start
 ```
-
----
-
-## Stack
-
-Electron · HTML Canvas · Vanilla JS
