@@ -47,7 +47,6 @@ resetBtn.addEventListener('click', () => {
 });
 
 // computes cart and pole accelerations from the current state and applied force
-// derived from lagrangian mechanics
 function equationsOfMotion(x, x_dot, theta, theta_dot, F) {
     const sinT = Math.sin(theta);
     const cosT = Math.cos(theta);
@@ -70,7 +69,7 @@ function lqr(x, x_dot, theta, theta_dot) {
 }
 
 // advances the physics by one frame using RK4 integration
-// runs 8 substeps per frame for accuracy
+// runs 8 substeps per frame
 function rk4Step() {
     for (let i = 0; i < 8; i++) {
         let extra = 0;
@@ -89,7 +88,7 @@ function rk4Step() {
     }
 }
 
-// draws the current simulation state to the canvas
+// current simulation state
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#0d0d1a';
@@ -198,7 +197,7 @@ function draw() {
     ctx.fillText(`F  ${lqr(x, x_dot, theta, theta_dot).toFixed(2)} N`, 15, 59);
 }
 
-// main loop - updates physics and redraws every frame
+// main loop
 function mainLoop() {
     rk4Step();
     draw();
