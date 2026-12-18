@@ -1,6 +1,6 @@
 # Inverted Pendulum Simulator
 
-A real-time desktop simulation of a pole balancing on a moving cart, controlled by an LQR algorithm, the same principle used in self-balancing robots, Segways, and rocket guidance systems.
+A real-time desktop simulation of a pole balancing on a moving cart, controlled by an LQR controller.
 
 ![Inverted Pendulum Simulator](assets/inverted-pendulum.png)
 
@@ -8,13 +8,13 @@ A real-time desktop simulation of a pole balancing on a moving cart, controlled 
 
 ## How It Works
 
-Every frame, the Linear Quadratic Regulator (LQR) reads the system's current state vector `[x, x_dot, theta, theta_dot]` (cart position, cart velocity, pole angle, and angular velocity) and computes the exact force needed to keep the pole upright:
+At every integration step (every 0.002 s), the Linear Quadratic Regulator (LQR) reads the system's current state vector `[x, x_dot, theta, theta_dot]` (cart position, cart velocity, pole angle, and angular velocity) and computes the force that keeps the pole upright, limited to ±500 N:
 
 ```
 F = -(k_x·x + k_xdot·x_dot + k_theta·theta + k_tdot·theta_dot)
 ```
 
-The gains were solved offline via the discrete algebraic Riccati equation:
+The gains were solved via the algebraic Riccati equation:
 
 | Gain | Value |
 |------|-------|
@@ -23,24 +23,26 @@ The gains were solved offline via the discrete algebraic Riccati equation:
 | k_theta | −233.8775 |
 | k_tdot | −76.2254 |
 
-k_theta is nearly 10× larger than k_x, which reflects a deliberate tuning choice: angle deviation is penalised far more heavily than cart position, so the controller willingly lets the cart drift laterally to keep the pole upright.
+k_theta is nearly 10× larger than k_x, so the controller reacts far more strongly to the pole angle than to the cart position, and willingly lets the cart drift laterally to keep the pole upright.
 
-The equations of motion are derived from Lagrangian mechanics and integrated using Runge-Kutta 4 at 8 substeps per frame (dt = 0.002s), with the following physical parameters:
+The equations of motion are the standard cart-pole equations, integrated with an RK4-style scheme at 8 substeps per frame (dt = 0.002s), with the following physical parameters:
 
 | Parameter | Value |
 |-----------|-------|
 | Cart mass (M) | 1.5 kg |
 | Pole mass (m) | 0.1 kg |
-| Pole length (l) | 1.0 m |
+| Pole half-length (l) | 1.0 m |
 | Gravity (g) | 9.81 m/s² |
 
-Pushing the cart past its recoverable limit causes the controller to fail. That's the physics working as intended, not a bug.
+The pole is modeled as a uniform rod, so `l` is the half-length and the bob marks its center of mass.
+
+A single push, even at 500 N, is recovered, but the strongest pushes send the cart past the edge of the screen (about 2.8 m at 500 N) before the controller brings it back. Reset restores equilibrium.
 
 ---
 
 ## Controls
 
-- **Push Left / Push Right** — apply a disturbance force for 30 frames
+- **Push Left / Push Right** — apply a disturbance force for about 0.06 s
 - **Force slider** — set disturbance magnitude anywhere from 0 to 500 N
 - **Reset** — return to upright equilibrium
 
